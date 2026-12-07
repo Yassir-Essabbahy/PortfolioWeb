@@ -241,9 +241,6 @@ export default function ProjectDetailModal({
                   <span className="font-mono text-xs text-muted-foreground">
                     {project.year}
                   </span>
-                  {project.isNew ? (
-                    <Badge className="font-mono text-xs uppercase">New</Badge>
-                  ) : null}
                 </div>
                 <DialogTitle className="text-2xl font-bold">
                   {project.title}

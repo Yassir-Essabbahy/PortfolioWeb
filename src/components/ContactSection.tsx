@@ -102,25 +102,19 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="content-auto mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
+      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
-      <div className="mb-8 flex flex-col gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-          <Mail className="size-4" aria-hidden="true" />
-          05 // Connect
-        </div>
-        <h2 id="contact-heading" className="text-3xl font-bold sm:text-4xl">
-          Let&apos;s Build Something Memorable
-        </h2>
-        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {PROFILE.availability}
-        </p>
-      </div>
+      <h2
+        id="contact-heading"
+        className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
+        Contact
+      </h2>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left: Direct Channels */}
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <Card className="border-border/80">
+          <Card className="border-0 bg-card shadow-none">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Primary Email</CardTitle>
               <CardDescription className="font-mono text-sm text-foreground">
@@ -154,7 +148,7 @@ export function ContactSection() {
             </CardContent>
           </Card>
 
-          <Card className="border-border/80">
+          <Card className="border-0 bg-card shadow-none">
             <CardContent className="flex items-center justify-between gap-4 pt-6">
               <div className="flex items-center gap-3">
                 <Avatar className="size-12 border border-primary/40">
@@ -194,7 +188,7 @@ export function ContactSection() {
               href={PROFILE.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-between rounded-lg border border-border/80 bg-card px-4 py-3 text-sm transition-colors hover:border-primary/50"
+              className="flex min-h-11 items-center justify-between rounded-lg bg-card px-4 py-3 text-sm transition-colors hover:bg-accent"
             >
               <span className="flex items-center gap-2.5 font-medium">
                 <Linkedin className="size-4 text-primary" aria-hidden="true" />
@@ -207,7 +201,7 @@ export function ContactSection() {
 
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-              className="flex min-h-11 items-center justify-between rounded-lg border border-border/80 bg-card px-4 py-3 text-sm transition-colors hover:border-primary/50"
+              className="flex min-h-11 items-center justify-between rounded-lg bg-card px-4 py-3 text-sm transition-colors hover:bg-accent"
             >
               <span className="flex items-center gap-2.5 font-medium">
                 <Phone className="size-4 text-primary" aria-hidden="true" />
@@ -223,7 +217,7 @@ export function ContactSection() {
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-between rounded-lg border border-border/80 bg-card px-4 py-3 text-sm transition-colors hover:border-primary/50"
+              className="flex min-h-11 items-center justify-between rounded-lg bg-card px-4 py-3 text-sm transition-colors hover:bg-accent"
             >
               <span className="flex items-center gap-2.5 font-medium">
                 <FileDown className="size-4 text-primary" aria-hidden="true" />
@@ -237,7 +231,7 @@ export function ContactSection() {
         </div>
 
         {/* Right: Quick Inquiry Form */}
-        <Card className="border-border/80 lg:col-span-7">
+        <Card className="border-0 bg-card shadow-none lg:col-span-7">
           <CardHeader>
             <CardTitle className="text-xl">Quick Project Inquiry</CardTitle>
             <CardDescription>

@@ -1,29 +1,17 @@
 import { memo, useState } from "react";
 import { ArrowUpRight, Film, RotateCcw } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Project } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
 
 interface VideoPlayerCardProps {
   project: Project;
   onSelect: (project: Project) => void;
-  featured?: boolean;
 }
 
 export const VideoPlayerCard = memo(function VideoPlayerCard({
   project,
   onSelect,
-  featured = false,
 }: VideoPlayerCardProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -36,12 +24,7 @@ export const VideoPlayerCard = memo(function VideoPlayerCard({
   };
 
   return (
-    <Card
-      className={cn(
-        "flex flex-col overflow-hidden border-border/80 transition-colors hover:border-primary/40",
-        featured ? "bg-card" : "bg-card/80"
-      )}
-    >
+    <div className="group flex flex-col overflow-hidden rounded-lg bg-card transition-colors hover:bg-accent/70">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         {!isLoaded && !hasError ? (
           <Skeleton className="absolute inset-0 size-full rounded-none" />
@@ -49,18 +32,10 @@ export const VideoPlayerCard = memo(function VideoPlayerCard({
 
         {hasError ? (
           <div className="flex size-full flex-col items-center justify-center gap-3 p-6 text-center">
-            <Film className="size-8 text-muted-foreground" aria-hidden="true" />
-            <div className="flex flex-col gap-1">
-              <p className="text-sm font-medium text-foreground">
-                Video stream could not be loaded
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Check your connection or retry loading the reel.
-              </p>
-            </div>
+            <Film className="size-7 text-muted-foreground" aria-hidden="true" />
             <Button type="button" variant="outline" size="sm" onClick={handleRetry}>
               <RotateCcw data-icon="inline-start" aria-hidden="true" />
-              Retry Video
+              Retry
             </Button>
           </div>
         ) : (
@@ -71,7 +46,7 @@ export const VideoPlayerCard = memo(function VideoPlayerCard({
             controls
             playsInline
             preload="metadata"
-            aria-label={`${project.title} video showcase`}
+            aria-label={`${project.title} video`}
             onLoadedData={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
             className="size-full object-cover"
@@ -79,50 +54,24 @@ export const VideoPlayerCard = memo(function VideoPlayerCard({
         )}
       </div>
 
-      <CardHeader className="gap-2 pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {project.isNew ? (
-              <Badge className="font-mono text-[11px] uppercase">New</Badge>
-            ) : null}
-            <Badge variant="secondary" className="font-mono text-[11px]">
-              {project.category === "vrar"
-                ? "AR / XR"
-                : project.category === "system"
-                  ? "Gameplay System"
-                  : "3D Art"}
-            </Badge>
-          </div>
-          <span className="font-mono text-xs text-muted-foreground">
-            {project.year}
-          </span>
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <div className="min-w-0">
+          <h3 className="truncate font-display text-base font-semibold text-foreground">
+            {project.title}
+          </h3>
+          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+            {project.tags.slice(0, 3).join(" · ")}
+          </p>
         </div>
-        <CardTitle className="text-xl">{project.title}</CardTitle>
-        <CardDescription className="line-clamp-2 text-sm">
-          {project.summary}
-        </CardDescription>
-      </CardHeader>
-
-      <CardContent className="flex flex-wrap gap-1.5 pb-4">
-        {project.tags.slice(0, 4).map((tag) => (
-          <Badge key={tag} variant="outline" className="font-mono text-[11px]">
-            {tag}
-          </Badge>
-        ))}
-      </CardContent>
-
-      <CardFooter className="mt-auto border-t border-border/60 pt-4">
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => onSelect(project)}
-          className="min-h-9 w-full justify-between"
-        >
-          <span>Inspect Case Study</span>
-          <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-        </Button>
-      </CardFooter>
-    </Card>
+        <ArrowUpRight
+          className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+          aria-hidden="true"
+        />
+      </button>
+    </div>
   );
 });

@@ -753,7 +753,7 @@ export const EDUCATION: ExperienceItem[] = [
   },
   {
     id: "zone01",
-    date: "09/2025 - TO CONFIRM",
+    date: "09/2025 - Present",
     title: "Programming Bootcamp",
     company: "Zone01 Oujda",
     description:

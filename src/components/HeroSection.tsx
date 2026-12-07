@@ -1,252 +1,247 @@
-import {
-  FileDown,
-  Gamepad2,
-  Github,
-  Instagram,
-  Linkedin,
-  MapPin,
-  Play,
-} from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { HIGHLIGHTS, PROFILE } from "@/data/portfolio";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { CASE_TEXTURES_BY_PROJECT } from "@/components/ps2/caseTextures";
+import { PROFILE, PROJECTS, type Project } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
 
-export function HeroSection() {
+const PS2LauncherCanvas = lazy(() =>
+  import("@/components/ps2/PS2LauncherCanvas").then((m) => ({
+    default: m.PS2LauncherCanvas,
+  }))
+);
+
+export type SectionId = "showreels" | "projects" | "skills" | "contact";
+
+interface HeroSectionProps {
+  activeSection: SectionId | null;
+  onOpenSection: (section: SectionId) => void;
+  onSelectProject: (project: Project) => void;
+  isModalOpen: boolean;
+}
+
+const MENU_ITEMS: { id: SectionId; label: string }[] = [
+  { id: "showreels", label: "Showreels" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills & Experience" },
+  { id: "contact", label: "Contact" },
+];
+
+const SHOWCASE_ORDER = [
+  "as-a-kid",
+  "finger-luck",
+  "pharmacy-night-shift",
+  "recording-0217",
+  "ar-car-showroom",
+  "system-spatial-inventory",
+];
+
+export function HeroSection({
+  activeSection,
+  onOpenSection,
+  onSelectProject,
+  isModalOpen,
+}: HeroSectionProps) {
+  const showcaseItems = useMemo(() => {
+    const list: Project[] = [];
+    for (const id of SHOWCASE_ORDER) {
+      const found = PROJECTS.find((p) => p.id === id);
+      if (found) list.push(found);
+    }
+    return list.length > 0 ? list : PROJECTS.slice(0, 4);
+  }, []);
+
+  const [itemIndex, setItemIndex] = useState(0);
+  const [focusedIndex, setFocusedIndex] = useState<number>(0);
+
+  const activeItem = showcaseItems[itemIndex] ?? PROJECTS[0];
+  const isCase = Boolean(CASE_TEXTURES_BY_PROJECT[activeItem.id]);
+
+  const cycleItem = useCallback(
+    (delta: number) => {
+      setItemIndex(
+        (prev) => (prev + delta + showcaseItems.length) % showcaseItems.length
+      );
+    },
+    [showcaseItems.length]
+  );
+
+  // Sync highlighted menu item when opened from navbar
+  useEffect(() => {
+    if (!activeSection) return;
+    const idx = MENU_ITEMS.findIndex((m) => m.id === activeSection);
+    if (idx !== -1) setFocusedIndex(idx);
+  }, [activeSection]);
+
+  // Keyboard navigation: ↑/↓ chooses title, Enter opens page below, ←/→ switches 3D case/disc
+  useEffect(() => {
+    if (isModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        cycleItem(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        cycleItem(-1);
+      } else if (e.key === "ArrowDown" && window.scrollY < 260) {
+        e.preventDefault();
+        setFocusedIndex((i) => (i + 1) % MENU_ITEMS.length);
+      } else if (e.key === "ArrowUp" && window.scrollY < 260) {
+        e.preventDefault();
+        setFocusedIndex((i) => (i - 1 + MENU_ITEMS.length) % MENU_ITEMS.length);
+      } else if (e.key === "Enter" && tag === "BODY" && window.scrollY < 260) {
+        e.preventDefault();
+        const item = MENU_ITEMS[focusedIndex];
+        if (item) onOpenSection(item.id);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [cycleItem, focusedIndex, isModalOpen, onOpenSection]);
+
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16"
+      className="flex min-h-[600px] h-[calc(100vh-3.5rem)] max-h-[900px] w-full items-center overflow-x-clip bg-transparent text-foreground"
     >
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-        {/* Left: Editorial Intro */}
-        <div className="flex flex-col gap-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Badge variant="secondary" className="gap-2 px-3 py-1 font-mono text-xs">
-              <span
-                className="size-2 rounded-full bg-emerald-500"
-                aria-hidden="true"
-              />
-              Available for Game Dev &amp; XR Roles
-            </Badge>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-              <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-              {PROFILE.location}
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h1
-              id="hero-heading"
-              className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-            >
-              {PROFILE.name}
-            </h1>
-            <p className="font-mono text-sm font-medium text-primary sm:text-base">
-              {PROFILE.role}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 text-base leading-relaxed text-muted-foreground">
-            {PROFILE.bio.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button
-              size="lg"
-              className="min-h-11"
-              nativeButton={false}
-              render={<a href="#showreels" />}
-            >
-              <Play data-icon="inline-start" aria-hidden="true" />
-              Watch Showreels
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              className="min-h-11"
-              nativeButton={false}
-              render={<a href="#projects" />}
-            >
-              <Gamepad2 data-icon="inline-start" aria-hidden="true" />
-              Explore Projects
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="min-h-11"
-              nativeButton={false}
-              render={
-                <a
-                  href={PROFILE.cvUrl}
-                  download
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              <FileDown data-icon="inline-start" aria-hidden="true" />
-              Download CV
-            </Button>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-2 pt-1"
-            role="group"
-            aria-label="Developer social profiles"
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-6 py-6 lg:grid-cols-12 lg:gap-8">
+        {/* LEFT: CLEAN LEFT-ALIGNED PS2 MENU TITLES */}
+        <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:col-span-4 lg:items-start lg:text-left">
+          <h1
+            id="hero-heading"
+            className="mb-7 font-mono text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground"
           >
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="min-h-11 min-w-11"
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={PROFILE.socials.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn Profile"
-                      />
-                    }
-                  />
-                }
-              >
-                <Linkedin aria-hidden="true" />
-              </TooltipTrigger>
-              <TooltipContent>LinkedIn (yessir001)</TooltipContent>
-            </Tooltip>
+            {PROFILE.name}
+          </h1>
 
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="min-h-11 min-w-11"
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={PROFILE.socials.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram Devlog (@thats_yessir)"
-                      />
-                    }
+          <nav
+            aria-label="Main menu"
+            className="flex flex-col items-center gap-4 lg:items-start"
+          >
+            {MENU_ITEMS.map((item, idx) => {
+              const isSelected = activeSection === item.id;
+              const isFocused = idx === focusedIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => setFocusedIndex(idx)}
+                  onFocus={() => setFocusedIndex(idx)}
+                  onClick={() => {
+                    setFocusedIndex(idx);
+                    onOpenSection(item.id);
+                  }}
+                  aria-expanded={isSelected}
+                  className={cn(
+                    "relative cursor-pointer whitespace-nowrap px-4 py-1 font-display text-2xl font-semibold tracking-tight transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-4xl lg:pl-4 lg:pr-2",
+                    isSelected
+                      ? "text-foreground"
+                      : isFocused
+                        ? "text-foreground/95"
+                        : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute top-1/2 left-0 h-6 w-1 -translate-y-1/2 rounded-full transition-opacity duration-150",
+                      isSelected
+                        ? "bg-primary opacity-100"
+                        : isFocused
+                          ? "bg-primary/65 opacity-100"
+                          : "opacity-0"
+                    )}
                   />
-                }
-              >
-                <Instagram aria-hidden="true" />
-              </TooltipTrigger>
-              <TooltipContent>Instagram Devlog (27K)</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="min-h-11 min-w-11"
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={PROFILE.socials.itch}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="itch.io Games"
-                      />
-                    }
-                  />
-                }
-              >
-                <Gamepad2 aria-hidden="true" />
-              </TooltipTrigger>
-              <TooltipContent>itch.io Games</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="min-h-11 min-w-11"
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={PROFILE.socials.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub Repositories"
-                      />
-                    }
-                  />
-                }
-              >
-                <Github aria-hidden="true" />
-              </TooltipTrigger>
-              <TooltipContent>GitHub Repositories</TooltipContent>
-            </Tooltip>
-          </div>
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* Right: Studio Profile & Telemetry Card */}
-        <div className="lg:col-span-5">
-          <Card className="overflow-hidden border-border/80 shadow-lg">
-            <CardHeader className="flex flex-row items-center gap-4 pb-4">
-              <Avatar className="size-16 border-2 border-primary/40">
-                <AvatarImage
-                  src={PROFILE.avatar}
-                  alt={`Portrait of ${PROFILE.name}`}
-                />
-                <AvatarFallback className="bg-primary/15 font-display text-lg font-bold text-primary">
-                  {PROFILE.monogram}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col gap-1">
-                <CardTitle className="text-lg">Studio Telemetry</CardTitle>
-                <CardDescription className="font-mono text-xs">
-                  @thats_yessir · Unity 6 &amp; Blender
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-3">
-              {HIGHLIGHTS.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex flex-col gap-1 rounded-lg border border-border/70 bg-muted/40 p-3.5"
+        {/* RIGHT: BIG HERO 3D GAME CASE / DISC STAGE */}
+        <div className="order-1 flex flex-col items-center justify-center lg:order-2 lg:col-span-8">
+          <div className="h-[360px] w-full sm:h-[460px] lg:h-[600px]">
+            <Suspense fallback={null}>
+              <PS2LauncherCanvas project={activeItem} />
+            </Suspense>
+          </div>
+
+          {/* PlayStation-style L1 / R1 Disc & Case Switcher */}
+          <div className="mt-2 flex flex-col items-center gap-2.5">
+            <div className="flex items-center gap-3 sm:gap-5">
+              <button
+                type="button"
+                onClick={() => cycleItem(-1)}
+                aria-label={`Previous ${isCase ? "game case" : "disc"}`}
+                className="flex h-7 min-w-11 cursor-pointer items-center justify-center rounded-t-md rounded-b-sm bg-secondary px-2.5 font-mono text-[11px] font-semibold tracking-wider text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                L1
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onSelectProject(activeItem)}
+                className="group flex cursor-pointer items-center gap-2.5 px-2 py-1 text-sm font-medium tracking-wide text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex size-5 items-center justify-center rounded-full bg-secondary font-mono text-[11px] font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
                 >
-                  <span className="font-display text-2xl font-bold text-primary">
-                    {item.value}
-                  </span>
-                  <span className="text-xs font-semibold text-foreground">
-                    {item.label}
-                  </span>
-                  <span className="text-xs leading-snug text-muted-foreground">
-                    {item.detail}
-                  </span>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+                  ✕
+                </span>
+                <span className="font-display text-base font-medium">
+                  {activeItem.title}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => cycleItem(1)}
+                aria-label={`Next ${isCase ? "game case" : "disc"}`}
+                className="flex h-7 min-w-11 cursor-pointer items-center justify-center rounded-t-md rounded-b-sm bg-secondary px-2.5 font-mono text-[11px] font-semibold tracking-wider text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                R1
+              </button>
+            </div>
+
+            {/* Clean PlayStation Slot Pips */}
+            <div
+              className="flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Select 3D showcase item"
+            >
+              {showcaseItems.map((item, idx) => {
+                const active = idx === itemIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={item.title}
+                    onClick={() => setItemIndex(idx)}
+                    className={cn(
+                      "h-1.5 cursor-pointer rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      active
+                        ? "w-6 bg-primary"
+                        : "w-1.5 bg-muted-foreground/35 hover:bg-muted-foreground/70"
+                    )}
+                  />
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

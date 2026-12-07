@@ -17,7 +17,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-border/70 bg-card/40">
+      <footer className="bg-transparent">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6">
           <p className="font-mono text-xs text-muted-foreground">
             &copy; 2026 {PROFILE.name}. Solo Game Developer.

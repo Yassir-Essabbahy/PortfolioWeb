@@ -3,15 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000" />
     <title>Yassir ESSABAHY — Game Developer (Unity / C# / Blender / AR)</title>
     <meta
       name="description"
       content="Portfolio of Yassir ESSABAHY, solo game developer specializing in Unity, C#, Blender, and AR. Creator of As A Kid: Barzakh, A Finger of Luck, and AR Car Showroom."
     />
-    <link rel="canonical" href="https://yassir-essabbahy.vercel.app/" />
+    <link rel="canonical" href="https://yessirdev.vercel.app/" />
 
     <!-- Open Graph / Social Meta -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yessirdev.vercel.app/" />
     <meta property="og:site_name" content="Yassir ESSABAHY" />
     <meta
       property="og:title"
@@ -21,7 +24,25 @@
       property="og:description"
       content="Solo game developer building atmospheric horror, interactive gameplay systems, and AR experiences in Unity, C#, and Blender."
     />
-    <meta property="og:image" content="/assets/AFingerForLuck.png" />
+    <meta
+      property="og:image"
+      content="https://yessirdev.vercel.app/assets/AFingerForLuck.png"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Yassir ESSABAHY — Game Developer (Unity / C# / Blender / AR)"
+    />
+    <meta
+      name="twitter:description"
+      content="Solo game developer building atmospheric horror, interactive gameplay systems, and AR experiences in Unity, C#, and Blender."
+    />
+    <meta
+      name="twitter:image"
+      content="https://yessirdev.vercel.app/assets/AFingerForLuck.png"
+    />
 
     <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,15 +56,14 @@
     <script>
       (function () {
         try {
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get("theme");
           var saved = localStorage.getItem("theme");
-          var prefersLight =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: light)").matches;
           var theme =
-            saved === "light" || saved === "dark"
-              ? saved
-              : prefersLight
-                ? "light"
+            urlTheme === "light" || urlTheme === "dark"
+              ? urlTheme
+              : saved === "light" || saved === "dark"
+                ? saved
                 : "dark";
           if (theme === "dark") {
             document.documentElement.classList.add("dark");
@@ -51,6 +71,10 @@
             document.documentElement.classList.remove("dark");
           }
           document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", theme === "dark" ? "#000000" : "#f4f7fc");
+          }
         } catch (e) {}
       })();
     </script>

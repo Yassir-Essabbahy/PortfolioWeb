@@ -1,55 +1,41 @@
-import { Box, Code2, Cpu, Gamepad2, Glasses } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SKILL_GROUPS, type SkillGroup } from "@/data/portfolio";
-
-function renderGroupIcon(icon: SkillGroup["icon"]) {
-  switch (icon) {
-    case "gamepad":
-      return <Gamepad2 className="size-5 text-primary" aria-hidden="true" />;
-    case "xr":
-      return <Glasses className="size-5 text-primary" aria-hidden="true" />;
-    case "cube":
-      return <Box className="size-5 text-primary" aria-hidden="true" />;
-    case "code":
-      return <Code2 className="size-5 text-primary" aria-hidden="true" />;
-  }
-}
+import { SKILL_GROUPS } from "@/data/portfolio";
 
 export function SkillsSection() {
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="content-auto mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
+      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
-      <div className="mb-8 flex flex-col gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-          <Cpu className="size-4" aria-hidden="true" />
-          03 // Capabilities
-        </div>
-        <h2 id="skills-heading" className="text-3xl font-bold sm:text-4xl">
-          Technical Skills
-        </h2>
-      </div>
+      <h2
+        id="skills-heading"
+        className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
+        Skills
+      </h2>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {SKILL_GROUPS.map((group) => (
-          <Card key={group.id} className="border-border/80">
-            <CardHeader className="flex flex-row items-center gap-3 pb-3">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-                {renderGroupIcon(group.icon)}
-              </div>
-              <CardTitle className="text-lg">{group.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
+          <div
+            key={group.id}
+            className="flex flex-col gap-3 rounded-lg bg-card p-5"
+          >
+            <h3 className="font-display text-base font-semibold text-foreground">
+              {group.title}
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
               {group.skills.map((skill) => (
-                <Badge key={skill} variant="secondary" className="font-mono text-xs">
+                <Badge
+                  key={skill}
+                  variant="secondary"
+                  className="font-mono text-xs font-normal"
+                >
                   {skill}
                 </Badge>
               ))}
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         ))}
       </div>
     </section>

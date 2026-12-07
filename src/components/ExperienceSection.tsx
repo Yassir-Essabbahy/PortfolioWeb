@@ -1,7 +1,6 @@
 import { Award, Briefcase, ExternalLink, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/data/portfolio";
 
 export function ExperienceSection() {
@@ -9,20 +8,14 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="content-auto mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
+      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
-      <div className="mb-8 flex flex-col gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-          <Briefcase className="size-4" aria-hidden="true" />
-          04 // Background
-        </div>
-        <h2 id="experience-heading" className="text-3xl font-bold sm:text-4xl">
-          Experience &amp; Education
-        </h2>
-        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Professional background, developer bootcamps, and academic credentials.
-        </p>
-      </div>
+      <h2
+        id="experience-heading"
+        className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
+        Experience &amp; Education
+      </h2>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         {/* Work Experience */}
@@ -33,7 +26,7 @@ export function ExperienceSection() {
           </h3>
           <div className="flex flex-col gap-4">
             {EXPERIENCE.map((item) => (
-              <Card key={item.id} className="border-border/80">
+              <Card key={item.id} className="border-0 bg-card shadow-none">
                 <CardHeader className="gap-1 pb-2">
                   <span className="font-mono text-xs text-primary">{item.date}</span>
                   <CardTitle className="text-base">{item.title}</CardTitle>
@@ -69,7 +62,7 @@ export function ExperienceSection() {
           </h3>
           <div className="flex flex-col gap-4">
             {EDUCATION.map((item) => (
-              <Card key={item.id} className="border-border/80">
+              <Card key={item.id} className="border-0 bg-card shadow-none">
                 <CardHeader className="gap-1 pb-2">
                   <span className="font-mono text-xs text-primary">{item.date}</span>
                   <CardTitle className="text-base">{item.title}</CardTitle>
@@ -85,7 +78,7 @@ export function ExperienceSection() {
                       </p>
                     ) : null}
                     {item.projectBox ? (
-                      <div className="flex flex-col gap-2 rounded-lg border border-border/70 bg-muted/40 p-3.5">
+                      <div className="flex flex-col gap-2 rounded-lg bg-muted/60 p-3.5">
                         <Badge variant="outline" className="w-fit font-mono text-[10px]">
                           {item.projectBox.badge}
                         </Badge>
@@ -114,9 +107,7 @@ export function ExperienceSection() {
         </div>
       </div>
 
-      <Separator className="my-8" />
-
-      <Card className="border-border/80">
+      <Card className="mt-8 border-0 bg-card shadow-none">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <Award className="size-4 text-primary" aria-hidden="true" />
