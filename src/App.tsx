@@ -1,17 +1,18 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { Footer } from "@/components/Footer";
+import { GamesSection } from "@/components/GamesSection";
 import { HeroSection, type SectionId } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { PS2Starfield } from "@/components/ps2/PS2Starfield";
-import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
-import { VideoShowreelSection } from "@/components/VideoShowreelSection";
+import { SystemsSection } from "@/components/SystemsSection";
 import { PROJECTS, type Project } from "@/data/portfolio";
 
 const ProjectDetailModal = lazy(
@@ -37,9 +38,12 @@ function getInitialProjectFromUrl(): Project | null {
 function getInitialSectionFromUrl(): SectionId | null {
   if (typeof window === "undefined") return null;
   const s = new URLSearchParams(window.location.search).get("section");
-  if (s === "showreels" || s === "projects" || s === "skills" || s === "contact") {
+  if (s === "games" || s === "systems" || s === "about" || s === "contact") {
     return s;
   }
+  if (s === "projects") return "games";
+  if (s === "showreels") return "systems";
+  if (s === "skills") return "about";
   return null;
 }
 
@@ -164,14 +168,15 @@ export default function App() {
                 id="opened-page"
                 className="min-h-[65vh] bg-transparent"
               >
-                {activeSection === "showreels" ? (
-                  <VideoShowreelSection onSelectProject={handleSelectProject} />
+                {activeSection === "games" ? (
+                  <GamesSection onSelectProject={handleSelectProject} />
                 ) : null}
-                {activeSection === "projects" ? (
-                  <ProjectsSection onSelectProject={handleSelectProject} />
+                {activeSection === "systems" ? (
+                  <SystemsSection onSelectProject={handleSelectProject} />
                 ) : null}
-                {activeSection === "skills" ? (
+                {activeSection === "about" ? (
                   <>
+                    <AboutSection onOpenContact={() => handleOpenSection("contact")} />
                     <SkillsSection />
                     <ExperienceSection />
                   </>

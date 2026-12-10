@@ -9,7 +9,7 @@ const PS2LauncherCanvas = lazy(() =>
   }))
 );
 
-export type SectionId = "showreels" | "projects" | "skills" | "contact";
+export type SectionId = "games" | "systems" | "about" | "contact";
 
 interface HeroSectionProps {
   activeSection: SectionId | null;
@@ -19,9 +19,9 @@ interface HeroSectionProps {
 }
 
 const MENU_ITEMS: { id: SectionId; label: string }[] = [
-  { id: "showreels", label: "Showreels" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills & Experience" },
+  { id: "games", label: "Games" },
+  { id: "systems", label: "Systems" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -117,12 +117,17 @@ export function HeroSection({
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-6 py-6 lg:grid-cols-12 lg:gap-8">
         {/* LEFT: CLEAN LEFT-ALIGNED PS2 MENU TITLES */}
         <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:col-span-4 lg:items-start lg:text-left">
-          <h1
-            id="hero-heading"
-            className="mb-7 font-mono text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground"
-          >
-            {PROFILE.name}
-          </h1>
+          <div className="mb-7 flex flex-col items-center gap-1.5 lg:items-start">
+            <h1
+              id="hero-heading"
+              className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-foreground/90"
+            >
+              {PROFILE.name}
+            </h1>
+            <p className="font-mono text-[11px] tracking-wide text-muted-foreground">
+              {PROFILE.role}
+            </p>
+          </div>
 
           <nav
             aria-label="Main menu"

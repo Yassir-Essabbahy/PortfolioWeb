@@ -11,6 +11,10 @@ export interface Project {
   title: string;
   category: ProjectCategory;
   year: string;
+  badge?: string;
+  role?: string;
+  engine?: string;
+  status?: string;
   tags: string[];
   summary: string;
   description: string;
@@ -103,10 +107,49 @@ export const PROJECTS: Project[] = [
   // NEW VIDEO SHOWCASES (2026)
   // ==========================================================================
   {
+    id: "system-vanta-sona",
+    title: "Vanta Sona — Rhythm Combat Mechanic",
+    category: "system",
+    year: "2026",
+    role: "Gameplay & UI Programmer",
+    engine: "Unity · C#",
+    status: "Playable Prototype",
+    tags: ["Unity", "C#", "Rhythm System", "Stylized UI"],
+    summary:
+      "Persona-inspired 4-lane rhythm mechanic with timing windows, combo streaks, tug-of-war clash gauge, and beat-synced video.",
+    description:
+      "A stylized 4-lane rhythm gameplay system inspired by Persona's comic-ink UI aesthetic. Features color-coded directional chevron notes dropping down a skewed high-contrast highway, precision timing judgment windows (Perfect, Good, Miss), escalating combo streaks with animated Combo Break feedback, a dynamic player-vs-rival momentum clash gauge, and synchronized music video playback.",
+    features: [
+      "4-lane directional note highway with stylized Persona-inspired comic-ink UI & receptor highlights",
+      "Real-time hit accuracy judgment windows (PERFECT, GOOD, MISS) with animated COMBO BREAK states",
+      "Dynamic combo multiplier counter with visual intensity scaling on high streaks",
+      "Player-vs-rival tug-of-war momentum bar synchronized with live music video playback",
+    ],
+    thumbnail: "/assets/video-thumbs/vanta-sona.png",
+    images: [
+      "/assets/systems/vanta-sona-2.jpg",
+      "/assets/systems/vanta-sona-1.jpg",
+      "/assets/systems/vanta-sona-3.jpg",
+    ],
+    video: "/assets/systems/VantaSona.mp4",
+    links: [
+      {
+        label: "Watch Devlog on Instagram",
+        url: "https://www.instagram.com/thats_yessir",
+        isPrimary: false,
+      },
+    ],
+    featured: true,
+    isNew: true,
+  },
+  {
     id: "ar-car-showroom",
     title: "AR Car Showroom",
     category: "vrar",
     year: "2026",
+    role: "XR & Technical Artist",
+    engine: "Unity 6 URP · AR Foundation",
+    status: "Interactive AR Demo",
     tags: ["Unity 6 URP", "AR Foundation", "XR Interaction Toolkit", "PBR Shaders"],
     summary:
       "Interactive Unity 6 URP automotive AR showroom with real-time PBR clearcoat swatches, kinematics, and Xenon lighting.",
@@ -118,7 +161,7 @@ export const PROJECTS: Project[] = [
       "Real-time multi-pigment PBR automotive clearcoat customizer with instant live swatches",
       "Powered by Unity 6 URP, AR Foundation, and XR Interaction Toolkit",
     ],
-    thumbnail: "/assets/vrar/ar-showroom-1.jpg",
+    thumbnail: "/assets/video-thumbs/ar-car-showroom.png",
     images: [
       "/assets/vrar/ar-showroom-1.jpg",
       "/assets/vrar/ar-showroom-2.jpg",
@@ -128,9 +171,9 @@ export const PROJECTS: Project[] = [
     video: "/assets/vrar/AR_Car_Showroom.mp4",
     links: [
       {
-        label: "Follow Devlog on Instagram",
+        label: "Watch Devlog on Instagram",
         url: "https://www.instagram.com/thats_yessir",
-        isPrimary: true,
+        isPrimary: false,
       },
     ],
     featured: true,
@@ -141,6 +184,9 @@ export const PROJECTS: Project[] = [
     title: "3D Spatial Chest Inventory",
     category: "system",
     year: "2026",
+    role: "Gameplay Systems Programmer",
+    engine: "Unity 6 · C# Physics",
+    status: "Tech Prototype",
     tags: ["Unity 6", "C#", "Spatial UI", "Physics"],
     summary:
       "Diegetic 3D chest inventory system with [E] raycast pickup, 5x3 slot grid, drag-and-drop, and world physics.",
@@ -152,7 +198,7 @@ export const PROJECTS: Project[] = [
       "Smooth mouse drag-and-drop rearrangement inside the 3D chest container",
       "Drag-out world drop supporting real-time rigidbody physics and object stacking",
     ],
-    thumbnail: "/assets/systems/inventory-1.jpg",
+    thumbnail: "/assets/video-thumbs/spatial-chest-inventory.png",
     images: [
       "/assets/systems/inventory-1.jpg",
       "/assets/systems/inventory-2.jpg",
@@ -161,9 +207,9 @@ export const PROJECTS: Project[] = [
     video: "/assets/systems/InventoryLinkedin.mp4",
     links: [
       {
-        label: "Follow Devlog on Instagram",
+        label: "Watch Devlog on Instagram",
         url: "https://www.instagram.com/thats_yessir",
-        isPrimary: true,
+        isPrimary: false,
       },
     ],
     featured: true,
@@ -178,6 +224,10 @@ export const PROJECTS: Project[] = [
     title: "As A Kid: Barzakh",
     category: "game",
     year: "09.2026 - Present",
+    badge: "Under Dev",
+    role: "Solo Dev — Code, 3D, Design",
+    engine: "Unity 6 · C# / Blender",
+    status: "In Development",
     tags: ["Unity 6", "C#", "Blender", "Psychological Horror"],
     summary:
       "Moroccan psychological horror limbo with Darija branching dialogue. Sequel to As A Kid.",
@@ -189,23 +239,22 @@ export const PROJECTS: Project[] = [
       "Evocative Moroccan settings: traditional salons, metro platforms, and coastlines",
       "Engineered in Unity 6 and Blender with custom low-poly art and lighting",
     ],
-    thumbnail: "/assets/barzakh/barzakh-1.png",
+    thumbnail: "/assets/icons/as-a-kid-barzakh.png",
     images: [
       "/assets/barzakh/barzakh-1.png",
       "/assets/barzakh/barzakh-2.png",
       "/assets/barzakh/barzakh-3.png",
-      "/assets/barzakh/barzakh-4.png",
     ],
     video: null,
     links: [
       {
-        label: "Follow Devlog on Instagram",
-        url: "https://www.instagram.com/thats_yessir",
+        label: "Play Original Demo on itch.io",
+        url: "https://yassir001.itch.io/as-a-kid-demo",
         isPrimary: true,
       },
       {
-        label: "Original Demo on itch.io",
-        url: "https://yassir001.itch.io/as-a-kid-demo",
+        label: "Watch Devlog on Instagram",
+        url: "https://www.instagram.com/thats_yessir",
       },
     ],
     featured: true,
@@ -215,6 +264,10 @@ export const PROJECTS: Project[] = [
     title: "A Finger of Luck",
     category: "game",
     year: "08.2026 - 09.2026",
+    badge: "Play in Browser",
+    role: "Solo Dev — Code, 3D, Design",
+    engine: "Unity · C# / WebGL",
+    status: "Playable in Browser",
     tags: ["Unity", "C#", "WebGL", "Card Horror"],
     summary:
       "High-stakes Moroccan Blackjack horror where every loss costs a finger. Playable in browser.",
@@ -226,7 +279,7 @@ export const PROJECTS: Project[] = [
       "Dynamic camera transitions, realistic card handling, and tense penalty beats",
       "Playable directly in desktop and mobile browsers via WebGL",
     ],
-    thumbnail: "/assets/finger/finger-1.png",
+    thumbnail: "/assets/icons/finger-of-luck.png",
     images: [
       "/assets/finger/finger-1.png",
       "/assets/finger/finger-2.png",
@@ -247,6 +300,10 @@ export const PROJECTS: Project[] = [
     title: "As A Kid",
     category: "game",
     year: "06.2026 - 08.2026",
+    badge: "6K+ Downloads",
+    role: "Solo Dev — Code, 3D, Narrative",
+    engine: "Unity · C# / Blender",
+    status: "6,000+ Downloads · itch.io",
     tags: ["Unity", "C#", "Blender", "Narrative Horror"],
     summary: "Psychological horror in a Moroccan household. +6,000 itch.io downloads.",
     description:
@@ -257,7 +314,7 @@ export const PROJECTS: Project[] = [
       "Psychological narrative rooted in emotional isolation and memory",
       "Stylized low-poly art and handcrafted domestic 3D assets built in Blender",
     ],
-    thumbnail: "/assets/AsAKid/asakid-1.png",
+    thumbnail: "/assets/icons/as-a-kid.png",
     images: [
       "/assets/AsAKid.png",
       "/assets/AsAKid/asakid-1.png",
@@ -279,10 +336,51 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    id: "recording-0217",
+    title: "Recording 02:17",
+    category: "game",
+    year: "11.2025 - 01.2026",
+    role: "Solo Dev — Level & Narrative Design",
+    engine: "Unity · C#",
+    status: "Shipped · itch.io",
+    tags: ["Unity", "C#", "Level Design", "Horror Prototype"],
+    summary:
+      "Atmospheric investigation prototype exploring environmental storytelling and suspense.",
+    description:
+      "An investigative horror prototype set in an eerie, dim residential space. Players piece together events through careful inspection of environmental clues, audio logs, and hidden notes.",
+    features: [
+      "Suspenseful exploration built with atmospheric lighting and shadow contrast",
+      "Interactive clue discovery, note reading, and trigger-based events",
+      "Level design and environmental layout crafted for tension pacing",
+      "Foundation prototype that established core mechanics for subsequent projects",
+    ],
+    thumbnail: "/assets/Recording.png",
+    images: [
+      "/assets/Recording.png",
+      "/assets/recording/recording-1.png",
+      "/assets/recording/recording-2.png",
+      "/assets/recording/recording-3.png",
+      "/assets/recording/recording-4.png",
+      "/assets/recording/recording-5.png",
+    ],
+    video: null,
+    links: [
+      {
+        label: "Play on itch.io",
+        url: "https://yassir001.itch.io/recording-0217",
+        isPrimary: true,
+      },
+    ],
+    featured: false,
+  },
+  {
     id: "pharmacy-night-shift",
     title: "Pharmacy Night Shift",
     category: "game",
     year: "02.2026 - 04.2026",
+    role: "Solo Dev — Code, 3D, UI",
+    engine: "Unity 6 · C# / Blender",
+    status: "Shipped · itch.io",
     tags: ["Unity 6", "C#", "Blender", "Simulation"],
     summary:
       "Late-night pharmacy simulation where routine customer service spirals into eerie tension.",
@@ -314,10 +412,48 @@ export const PROJECTS: Project[] = [
     featured: false,
   },
   {
+    id: "dr-dance",
+    title: "DrDance",
+    category: "game",
+    year: "01.2026 - 02.2026",
+    role: "Solo Dev — Gameplay & Audio",
+    engine: "Unity · Mobile",
+    status: "Shipped · itch.io",
+    tags: ["Unity", "C#", "Physics", "Mobile Arcade"],
+    summary:
+      "Rhythm-infused mobile arcade game with precision obstacle navigation and score tracking.",
+    description:
+      "An endless mobile arcade challenge inspired by classic one-touch mechanics with a musical twist. Navigate rhythm-timed obstacles with precision tap controls while competing against your personal high score.",
+    features: [
+      "Responsive one-touch tap controls tailored for mobile gameplay",
+      "Rhythm countdown sequences and obstacle pattern synchronization",
+      "Real-time score tracking system and lightweight UI feedback",
+      "Efficient mobile memory footprint and battery-conscious performance",
+    ],
+    thumbnail: "/assets/DrDance.png",
+    images: [
+      "/assets/DrDance.png",
+      "/assets/DrDance/drdance-1.png",
+      "/assets/DrDance/drdance-2.png",
+    ],
+    video: null,
+    links: [
+      {
+        label: "Play on itch.io",
+        url: "https://yassir001.itch.io/drdance",
+        isPrimary: true,
+      },
+    ],
+    featured: false,
+  },
+  {
     id: "report-protocol",
     title: "Report Protocol",
     category: "game",
     year: "03.2026 - 04.2026",
+    role: "Solo Dev — Systems & Shaders",
+    engine: "Unity · C# / Open Source",
+    status: "Shipped · itch.io & GitHub",
     tags: ["Unity", "C#", "Blender", "Puzzle"],
     summary:
       "Surveillance anomaly detection game with multi-camera feeds and reporting interface.",
@@ -354,6 +490,9 @@ export const PROJECTS: Project[] = [
     title: "FlipThatCan",
     category: "game",
     year: "01.2026 - 02.2026",
+    role: "Solo Dev — Physics & Pixel Art",
+    engine: "Unity · Aseprite / Mobile",
+    status: "Shipped · itch.io",
     tags: ["Unity", "C#", "Aseprite", "Mobile Arcade"],
     summary:
       "Fast-paced mobile physics game controlling a bouncing can through tricky obstacles.",
@@ -382,73 +521,6 @@ export const PROJECTS: Project[] = [
     ],
     featured: false,
   },
-  {
-    id: "dr-dance",
-    title: "DrDance",
-    category: "game",
-    year: "01.2026 - 02.2026",
-    tags: ["Unity", "C#", "Physics", "Mobile Arcade"],
-    summary:
-      "Rhythm-infused mobile arcade game with precision obstacle navigation and score tracking.",
-    description:
-      "An endless mobile arcade challenge inspired by classic one-touch mechanics with a musical twist. Navigate rhythm-timed obstacles with precision tap controls while competing against your personal high score.",
-    features: [
-      "Responsive one-touch tap controls tailored for mobile gameplay",
-      "Rhythm countdown sequences and obstacle pattern synchronization",
-      "Real-time score tracking system and lightweight UI feedback",
-      "Efficient mobile memory footprint and battery-conscious performance",
-    ],
-    thumbnail: "/assets/DrDance.png",
-    images: [
-      "/assets/DrDance.png",
-      "/assets/DrDance/drdance-1.png",
-      "/assets/DrDance/drdance-2.png",
-    ],
-    video: null,
-    links: [
-      {
-        label: "Play on itch.io",
-        url: "https://yassir001.itch.io/drdance",
-        isPrimary: true,
-      },
-    ],
-    featured: false,
-  },
-  {
-    id: "recording-0217",
-    title: "Recording 02:17",
-    category: "game",
-    year: "11.2025 - 01.2026",
-    tags: ["Unity", "C#", "Level Design", "Horror Prototype"],
-    summary:
-      "Atmospheric investigation prototype exploring environmental storytelling and suspense.",
-    description:
-      "An investigative horror prototype set in an eerie, dim residential space. Players piece together events through careful inspection of environmental clues, audio logs, and hidden notes.",
-    features: [
-      "Suspenseful exploration built with atmospheric lighting and shadow contrast",
-      "Interactive clue discovery, note reading, and trigger-based events",
-      "Level design and environmental layout crafted for tension pacing",
-      "Foundation prototype that established core mechanics for subsequent projects",
-    ],
-    thumbnail: "/assets/Recording.png",
-    images: [
-      "/assets/Recording.png",
-      "/assets/recording/recording-1.png",
-      "/assets/recording/recording-2.png",
-      "/assets/recording/recording-3.png",
-      "/assets/recording/recording-4.png",
-      "/assets/recording/recording-5.png",
-    ],
-    video: null,
-    links: [
-      {
-        label: "Play on itch.io",
-        url: "https://yassir001.itch.io/recording-0217",
-        isPrimary: true,
-      },
-    ],
-    featured: false,
-  },
 
   // ==========================================================================
   // SYSTEMS & PROTOTYPES
@@ -458,6 +530,9 @@ export const PROJECTS: Project[] = [
     title: "First-Person Driving System",
     category: "system",
     year: "2026",
+    role: "Vehicle Systems Programmer",
+    engine: "Unity · C# Physics",
+    status: "Tech Prototype",
     tags: ["Unity", "C#", "Vehicle Physics", "Immersion"],
     summary:
       "First-person vehicle controller with 5-gear transmission, dials, and terrain alignment.",
@@ -469,7 +544,7 @@ export const PROJECTS: Project[] = [
       "Dynamic ground normal alignment for natural terrain contact",
       "Interactive headlight illumination cone tuned for atmospheric night driving",
     ],
-    thumbnail: "/assets/systems/car-controller.jpg",
+    thumbnail: "/assets/video-thumbs/first-person-driving.png",
     images: ["/assets/systems/car-controller.jpg"],
     video: "/assets/CarLinkedin.mp4",
     links: [
@@ -486,6 +561,9 @@ export const PROJECTS: Project[] = [
     title: "Decoupled Cleaning System",
     category: "system",
     year: "2026",
+    role: "Gameplay & Shader Programmer",
+    engine: "Unity URP · Shader Graph",
+    status: "Architecture Prototype",
     tags: ["Unity (URP)", "C#", "Shader Graph", "Gameplay Mechanic"],
     summary:
       "Extensible cleaning mechanic in Unity URP using ICleanable interface and Shader Graph.",
@@ -514,6 +592,9 @@ export const PROJECTS: Project[] = [
     title: "Unity NPC Dialogue System Prototype",
     category: "system",
     year: "2026",
+    role: "Gameplay & UI Programmer",
+    engine: "Unity · C# / Cinemachine",
+    status: "Open Source · GitHub",
     tags: ["Unity", "C#", "Narrative", "UI Architecture"],
     summary:
       "Modular NPC dialogue system with Raycast detection, Cinemachine zoom, and conversation trees.",
@@ -546,6 +627,9 @@ export const PROJECTS: Project[] = [
     title: "Interactive SMS Messaging App System",
     category: "system",
     year: "2026",
+    role: "UI Systems Programmer",
+    engine: "Unity · C# / UI Toolkit",
+    status: "Open Source · GitHub",
     tags: ["Unity", "C#", "UI System", "Mobile Simulation"],
     summary:
       "In-game draggable messaging UI with dynamic chat bubbles, notification alerts, and sound triggers.",
@@ -578,6 +662,9 @@ export const PROJECTS: Project[] = [
     title: "Cinematic Dialogue & Storytelling System",
     category: "system",
     year: "2026",
+    role: "Narrative Systems Programmer",
+    engine: "Unity · C#",
+    status: "Production System (Barzakh)",
     tags: ["Unity", "C#", "Game Design", "Narrative Pacing"],
     summary:
       "Cinematic conversation sequencing with dynamic camera cuts and Darija narrative beats.",
@@ -606,6 +693,9 @@ export const PROJECTS: Project[] = [
     title: "Item Pickup & Inspection System",
     category: "system",
     year: "2026",
+    role: "Gameplay Systems Programmer",
+    engine: "Unity · C#",
+    status: "Open Source · GitHub",
     tags: ["Unity", "C#", "Interaction", "Inventory"],
     summary:
       "First-person interaction framework for picking up, 3D rotating, and stashing items.",
@@ -638,6 +728,9 @@ export const PROJECTS: Project[] = [
     title: "Blender 3D Modeling Reel",
     category: "3d",
     year: "2026",
+    role: "3D Technical Artist",
+    engine: "Blender · Low-Poly / PSX",
+    status: "3D Asset Showreel",
     tags: ["Blender", "Low-Poly", "Asset Modeling", "Showreel"],
     summary:
       "Realtime low-poly viewport modeling, topology, and UV workflows in Blender.",
@@ -649,8 +742,8 @@ export const PROJECTS: Project[] = [
       "UV unwrapping and compact texture atlas packing",
       "Realtime viewport turntable showcase of wireframes and shaded models",
     ],
-    thumbnail: "/assets/barzakh/barzakh-4.png",
-    images: ["/assets/barzakh/barzakh-4.png"],
+    thumbnail: "/assets/video-thumbs/blender-3d-reel.png",
+    images: ["/assets/video-thumbs/blender-3d-reel.png"],
     video: "/assets/3D/PSX_Arts.mp4",
     links: [],
     featured: false,
@@ -720,6 +813,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    id: "yes-sir-games",
+    date: "06.2026 - Present",
+    title: "Founder",
+    company: "Yes Sir Games · Self-employed · Meknes, Fès-Meknès, Morocco",
+    bullets: [
+      "Leading game design, video game production, and full-cycle solo development across PC, WebGL, and mobile.",
+      "Shipped 8+ playable titles including As A Kid (+6,000 itch.io downloads) and A Finger of Luck (WebGL); currently directing As A Kid: Barzakh.",
+      "Engineered decoupled Unity 6 / C# gameplay systems, URP shaders, and AR Foundation prototypes while growing a 27K+ devlog community (@thats_yessir).",
+    ],
+  },
+  {
     id: "bg-marketing",
     date: "05.2025 - 06.2025",
     title: "Digital Marketing Assistant",
@@ -785,6 +889,4 @@ export const CERTIFICATIONS: string[] = [
   "Game Developer · Geeks Institute",
   "Full-Stack Development · Udemy",
   "Python Programming · Udemy",
-  "Hardware Basics · Cisco",
-  "Microsoft Office 365 · Cisco",
 ];

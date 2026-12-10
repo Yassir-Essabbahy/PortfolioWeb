@@ -252,6 +252,41 @@ export default function ProjectDetailModal({
 
               <Separator />
 
+              {project.role || project.engine || project.status ? (
+                <div className="grid grid-cols-1 gap-3 rounded-lg bg-muted/50 p-3.5 sm:grid-cols-3">
+                  {project.role ? (
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Role
+                      </span>
+                      <span className="text-xs font-medium text-foreground">
+                        {project.role}
+                      </span>
+                    </div>
+                  ) : null}
+                  {project.engine ? (
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Engine / Stack
+                      </span>
+                      <span className="text-xs font-medium text-foreground">
+                        {project.engine}
+                      </span>
+                    </div>
+                  ) : null}
+                  {project.status ? (
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Status
+                      </span>
+                      <span className="text-xs font-medium text-primary">
+                        {project.status}
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
               <div className="flex flex-col gap-2">
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                   Overview

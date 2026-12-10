@@ -20,9 +20,9 @@ interface NavbarProps {
 }
 
 const NAV_LINKS: { id: SectionId; label: string }[] = [
-  { id: "showreels", label: "Showreels" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "games", label: "Games" },
+  { id: "systems", label: "Systems" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 

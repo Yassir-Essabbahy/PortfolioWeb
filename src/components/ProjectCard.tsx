@@ -40,6 +40,12 @@ export const ProjectCard = memo(function ProjectCard({
             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         )}
+
+        {project.badge ? (
+          <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-background/85 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-foreground backdrop-blur-sm">
+            {project.badge}
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-col gap-1 p-4">
