@@ -81,9 +81,9 @@ export const PROFILE = {
 
 export const HIGHLIGHTS: HighlightMetric[] = [
   {
-    value: "8+",
+    value: "9+",
     label: "Games Shipped",
-    detail: "Psychological horror simulations to mobile physics arcades.",
+    detail: "Co-op Roblox & PC psychological horror to mobile physics arcades.",
   },
   {
     value: "6,000+",
@@ -219,6 +219,52 @@ export const PROJECTS: Project[] = [
   // ==========================================================================
   // GAMES
   // ==========================================================================
+  {
+    id: "level-212",
+    title: "Level 212",
+    category: "game",
+    year: "11.2026 - 12.2026",
+    badge: "Roblox · Co-op",
+    role: "Solo Dev — Luau, 3D, Design",
+    engine: "Roblox Studio · Luau / Blender",
+    status: "1–4P Co-op · Roblox",
+    tags: ["Roblox Studio", "Luau", "Blender", "Co-op Horror", "Multiplayer"],
+    summary:
+      "1–4 player co-op Moroccan Backrooms survival horror with reserved match servers, Darija voice acting, and dual endings.",
+    description:
+      "A 1–4 player co-op psychological survival horror experience built in Roblox Studio (Luau & Blender) blending Backrooms Level 0 with authentic 1990s Moroccan culture. Parties gather in a nocturnal Moroccan Street Lobby, share an interactive Modern Salon story intro with a voiced grandfather (Jeddi), drive a Dacia to a locked 1994 Afia oil factory, and descend into Level 0 — pushing a physics-stabilized shopping cart, collecting 10 ingredients and 3 VHS cassettes, evading a sound-reactive Hunter and a dynamic Cart Thief, and unlocking two persistent endings.",
+    features: [
+      "1–4P co-op architecture with TeleportService private reserved servers, knockdown/revive, spectating, and synchronized party gates",
+      "Multi-zone narrative progression: Moroccan Street Lobby, Modern Salon, Dacia night road trip, Dark Forest, 1994 Factory, and Backrooms Level 0",
+      "Dual-entity AI (sound- & sight-reactive AfiaMan hunter + cart-raiding Thief) and gyro-stabilized physics shopping cart",
+      "Full English & Moroccan Darija (RTL) localization with custom voiced Jeddi dialogue, custom Blender PSX props, DataStore endings, and live Robux Donation Plaza",
+    ],
+    thumbnail: "/assets/level212/thumb1-cart-chase.webp",
+    images: [
+      "/assets/level212/thumb1-cart-chase.webp",
+      "/assets/level212/thumb2-cursed-tv.webp",
+      "/assets/level212/thumb3-night-factory.webp",
+      "/assets/level212/moroccan-street-lobby.jpg",
+      "/assets/level212/moroccan-salon.jpg",
+      "/assets/level212/tea-set-close.jpg",
+      "/assets/level212/factory-yard.jpg",
+      "/assets/level212/backrooms-level0.jpg",
+    ],
+    video: null,
+    links: [
+      {
+        label: "Play on Roblox",
+        url: "https://www.roblox.com/games/84024056446793",
+        isPrimary: true,
+      },
+      {
+        label: "Watch Devlog on Instagram",
+        url: "https://www.instagram.com/thats_yessir",
+      },
+    ],
+    featured: true,
+    isNew: true,
+  },
   {
     id: "barzakh",
     title: "As A Kid: Barzakh",
@@ -757,6 +803,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     icon: "gamepad",
     skills: [
       "Unity 6 / 3D / 2D",
+      "Roblox Studio / Luau",
       "C# Scripting",
       "Level Design",
       "Gameplay Mechanics",
@@ -802,7 +849,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "C# (.NET)",
       "Python & Flask",
       "TypeScript / React",
-      "Lua",
+      "Luau / Lua",
       "Go",
       "Git / GitHub",
       "Vercel Deployment",

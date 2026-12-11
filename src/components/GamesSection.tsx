@@ -43,7 +43,7 @@ export function GamesSection({ onSelectProject }: GamesSectionProps) {
             Games
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {allGames.length} playable titles shipped across PC, WebGL, and mobile.
+            {allGames.length} playable titles across PC, Roblox, WebGL, and mobile.
           </p>
         </div>
 
