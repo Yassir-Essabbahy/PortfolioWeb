@@ -27,6 +27,7 @@ const MENU_ITEMS: { id: SectionId; label: string }[] = [
 
 const SHOWCASE_ORDER = [
   "as-a-kid",
+  "level-212",
   "finger-luck",
   "pharmacy-night-shift",
   "recording-0217",

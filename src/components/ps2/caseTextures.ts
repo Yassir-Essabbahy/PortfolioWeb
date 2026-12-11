@@ -4,6 +4,10 @@ export interface CaseTexturePair {
 }
 
 export const CASE_TEXTURES_BY_PROJECT: Record<string, CaseTexturePair> = {
+  "level-212": {
+    front: "/models/CaseTextures/Level212_case_front.webp",
+    back: "/models/CaseTextures/Level212_case_back.webp",
+  },
   "as-a-kid": {
     front: "/models/CaseTextures/AsAKid_case_front.png",
     back: "/models/CaseTextures/AsAKid_case_back.png",
