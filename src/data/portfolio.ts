@@ -6,6 +6,12 @@ export interface ProjectLink {
   isPrimary?: boolean;
 }
 
+export interface ProjectVideo {
+  src: string;
+  poster?: string;
+  label?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -22,6 +28,7 @@ export interface Project {
   thumbnail: string;
   images: string[];
   video: string | null;
+  videos?: ProjectVideo[];
   links: ProjectLink[];
   featured: boolean;
   isNew?: boolean;
@@ -81,9 +88,9 @@ export const PROFILE = {
 
 export const HIGHLIGHTS: HighlightMetric[] = [
   {
-    value: "9+",
+    value: "10+",
     label: "Games Shipped",
-    detail: "Co-op Roblox & PC psychological horror to mobile physics arcades.",
+    detail: "UE5 & Unity psychological horror, co-op Roblox, WebGL, and mobile arcades.",
   },
   {
     value: "6,000+",
@@ -219,6 +226,78 @@ export const PROJECTS: Project[] = [
   // ==========================================================================
   // GAMES
   // ==========================================================================
+  {
+    id: "unholy-fog",
+    title: "Unholy Fog",
+    category: "game",
+    year: "12.2026",
+    badge: "UE 5.9 · PSX",
+    role: "Solo Dev — Blueprints, Shaders, AI",
+    engine: "Unreal Engine 5.9 · Blueprints / Niagara",
+    status: "Playable Prototype · itch.io & GitHub",
+    tags: [
+      "Unreal Engine 5.9",
+      "Blueprints",
+      "PSX Shader",
+      "Niagara VFX",
+      "Behavior Trees",
+      "Survival Horror",
+    ],
+    summary:
+      "PSX-era third-person psychological horror survival prototype in Unreal Engine 5.9 with Cold Moss fog shaders, escalating waves, and a 4× Fog Giant boss.",
+    description:
+      "A PSX-era third-person psychological horror survival prototype built in Unreal Engine 5.9, inspired by Silent Hill (1999). Trapped on a fog-choked forest highway (L_FogRoad) under drifting Niagara ash, you must hold your ground against relentless silhouettes emerging from the mist—armed with a pistol, a toggleable weapon-mounted flashlight, and your nerves—as NavMesh-driven waves escalate every 5th wave into the towering 4× scale Fog Giant boss.",
+    features: [
+      "Custom M_PP_PSX post-process shader with retro pixelation, color quantization, Cold Moss fog grading, and Niagara falling ash & hit-blood VFX",
+      "Enhanced Input pistol combat (fire, reload, sprint, flashlight toggle) with retargeted locomotion, muzzle flash, and recoil camera shake",
+      "NavMesh wave spawner (BP_FogSpawner) scaling enemy pressure into the Wave 5/10/15 milestone boss — the 4× scale, 375 HP Fog Giant",
+      "Clean UE 5.9 Blueprint architecture: decoupled BPC_Health & BPI_Damageable, Behavior Tree / Blackboard AI, child-class boss inheritance, and event-driven UMG HUD",
+    ],
+    thumbnail: "/assets/icons/unholy-fog.webp",
+    images: [
+      "/assets/unholy-fog/fog-giant-horde.jpg",
+      "/assets/unholy-fog/fog-road-silhouette.jpg",
+      "/assets/unholy-fog/fog-giant-godrays.jpg",
+      "/assets/unholy-fog/flashlight-encounter.jpg",
+      "/assets/unholy-fog/fog-giant-combat.jpg",
+      "/assets/unholy-fog/forest-highway.jpg",
+    ],
+    video: "/assets/unholy-fog/UnholyFog_Gameplay.mp4",
+    videos: [
+      {
+        src: "/assets/unholy-fog/UnholyFog_Gameplay.mp4",
+        poster: "/assets/unholy-fog/fog-road-silhouette.jpg",
+        label: "GAMEPLAY",
+      },
+      {
+        src: "/assets/unholy-fog/UnholyFog_Giant.mp4",
+        poster: "/assets/unholy-fog/fog-giant-horde.jpg",
+        label: "GIANT BOSS",
+      },
+      {
+        src: "/assets/unholy-fog/UnholyFog_ShortClip.mp4",
+        poster: "/assets/unholy-fog/flashlight-encounter.jpg",
+        label: "CLIP",
+      },
+    ],
+    links: [
+      {
+        label: "Play on itch.io",
+        url: "https://yassir001.itch.io/unholy-fog",
+        isPrimary: true,
+      },
+      {
+        label: "GitHub Repository",
+        url: "https://github.com/Yassir-Essabbahy/UnholyFog_UE5.9",
+      },
+      {
+        label: "Watch Devlog on Instagram",
+        url: "https://www.instagram.com/thats_yessir",
+      },
+    ],
+    featured: true,
+    isNew: true,
+  },
   {
     id: "level-212",
     title: "Level 212",
@@ -803,6 +882,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     icon: "gamepad",
     skills: [
       "Unity 6 / 3D / 2D",
+      "Unreal Engine 5 / Blueprints",
       "Roblox Studio / Luau",
       "C# Scripting",
       "Level Design",

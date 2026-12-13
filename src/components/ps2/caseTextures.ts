@@ -4,6 +4,10 @@ export interface CaseTexturePair {
 }
 
 export const CASE_TEXTURES_BY_PROJECT: Record<string, CaseTexturePair> = {
+  "unholy-fog": {
+    front: "/models/CaseTextures/UnholyFog_case_front.webp",
+    back: "/models/CaseTextures/UnholyFog_case_back.webp",
+  },
   "level-212": {
     front: "/models/CaseTextures/Level212_case_front.webp",
     back: "/models/CaseTextures/Level212_case_back.webp",

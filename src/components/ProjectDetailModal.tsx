@@ -29,6 +29,7 @@ interface Slide {
   type: "video" | "image";
   src: string;
   poster?: string;
+  label?: string;
 }
 
 function formatCategory(cat: ProjectCategory): string {
@@ -57,7 +58,16 @@ export default function ProjectDetailModal({
   const slides = useMemo<Slide[]>(() => {
     if (!project) return [];
     const list: Slide[] = [];
-    if (project.video) {
+    if (project.videos && project.videos.length > 0) {
+      for (const vid of project.videos) {
+        list.push({
+          type: "video",
+          src: vid.src,
+          poster: vid.poster ?? project.thumbnail,
+          label: vid.label,
+        });
+      }
+    } else if (project.video) {
       list.push({
         type: "video",
         src: project.video,
@@ -145,7 +155,7 @@ export default function ProjectDetailModal({
               ) : currentSlide?.type === "video" ? (
                 <video
                   ref={videoRef}
-                  key={`${project.id}-video-${retryKey}`}
+                  key={`${project.id}-video-${slideIndex}-${retryKey}`}
                   src={currentSlide.src}
                   poster={currentSlide.poster}
                   controls
@@ -153,7 +163,7 @@ export default function ProjectDetailModal({
                   playsInline
                   loop
                   preload="metadata"
-                  aria-label={`${project.title} video reel`}
+                  aria-label={`${project.title} ${currentSlide.label ?? "video reel"}`}
                   onLoadedData={() => setMediaLoaded(true)}
                   onError={() => setMediaError(true)}
                   className="size-full object-contain bg-black"
@@ -222,8 +232,8 @@ export default function ProjectDetailModal({
                       className="size-full object-cover"
                     />
                     {slide.type === "video" ? (
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/40 font-mono text-[10px] font-bold text-white">
-                        VIDEO
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/45 px-1 text-center font-mono text-[9px] font-bold leading-tight text-white">
+                        {slide.label ?? "VIDEO"}
                       </span>
                     ) : null}
                   </button>

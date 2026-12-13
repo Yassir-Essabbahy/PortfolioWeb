@@ -26,6 +26,7 @@ const MENU_ITEMS: { id: SectionId; label: string }[] = [
 ];
 
 const SHOWCASE_ORDER = [
+  "unholy-fog",
   "as-a-kid",
   "level-212",
   "finger-luck",
