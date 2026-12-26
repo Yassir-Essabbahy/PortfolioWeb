@@ -1,9 +1,11 @@
-# Yassir ESSABAHY — Game Developer Portfolio
+# Yassir Essabbahy | Game Developer Portfolio
 
-[![Live Website](https://img.shields.io/badge/Live-yessirdev.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://yessirdev.vercel.app)
-[![Stack](https://img.shields.io/badge/React_19_+_Three.js_+_Tailwind_v4-3b6ef5?style=for-the-badge&logo=react&logoColor=white)](https://yessirdev.vercel.app)
+Personal portfolio showcasing games, technical systems and interactive 3D projects.
 
-Personal game developer portfolio for **Yassir ESSABAHY** — featuring a minimal PS2-inspired 3D CD disc launcher, pitch-black starfield, indie horror releases (+6,000 itch.io downloads), gameplay systems showreels, and AR/XR prototypes.
+- React, TypeScript, Vite and Tailwind CSS
+- Interactive Three.js disc launcher
+
+[Live portfolio](https://yassir-essabbahy.cv/)
 
 ## Tech Stack
 
@@ -29,5 +31,5 @@ npm run preview
 
 ## Author
 
-**Yassir ESSABAHY** — Solo Game Developer & 3D Technical Artist  
-Portfolio: [yessirdev.vercel.app](https://yessirdev.vercel.app) · LinkedIn: [linkedin.com/in/yessir001](https://www.linkedin.com/in/yessir001/) · Instagram: [@thats_yessir](https://www.instagram.com/thats_yessir) · itch.io: [yassir001.itch.io](https://yassir001.itch.io/)
+**Yassir ESSABAHY** - Solo Game Developer & 3D Technical Artist  
+Portfolio: [yassir-essabbahy.cv](https://yassir-essabbahy.cv) · LinkedIn: [linkedin.com/in/yessir001](https://www.linkedin.com/in/yessir001/) · Instagram: [@thats_yessir](https://www.instagram.com/thats_yessir) · itch.io: [yassir001.itch.io](https://yassir001.itch.io/)
